@@ -67,7 +67,7 @@ def render_public_lookup_page() -> str:
     <article class="card large"><p class="kicker">Boundary</p><h2>No official grant action</h2><div class="result warning"><p>Townlight Grants does not determine eligibility, submit applications, accept awards, provide legal advice, call live LLMs, use live funder feeds, or replace the grant system of record.</p></div></article>
   </section>
 </main>
-<footer><p>Townlight Grants is part of the AGPL-3.0 Townlight open-source municipal AI project.</p></footer>
+<footer><p>Townlight Grants is part of the Apache-2.0 Townlight open-source municipal AI project. Code: Apache-2.0 · Documents: CC BY 4.0</p></footer>
 </body>
 </html>
 """
