@@ -2,6 +2,8 @@
 
 ## 0.3.0
 
+License note: versions already released keep the license they shipped with (AGPL-3.0-only); new versions are Apache-2.0 for code and CC BY 4.0 for documents.
+
 - Add persisted staff Grants cases and a verified closeout manifest for the Windows suite candidate.
 - Use the townlight-grants distribution and Townlight Core 1.3.0.dev2.
 
