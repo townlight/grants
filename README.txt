@@ -12,7 +12,7 @@ Townlight Grants 0.3.0 is packaged with Windows beta 1.11.0.1. Staff can draft a
 
 Townlight Grants is the Townlight module for grant opportunity triage, eligibility-factor matching, application outline support, compliance-calendar scaffolding, staff review queues, review-required Townlight Records grant context packets, adversarial local integration mocks, and audit-ready grant files.
 
-Current state: v0.3.0 grant support and staff review queue runtime. This repo ships a FastAPI package using Townlight Core 1.3.0.dev2, health/root endpoints, documentation gates, deterministic and database-backed grant opportunity triage, compliance-calendar records, staff-only review queue workflows, review-required CivicRecords/grant-file context packets, adversarial local integration mocks, application outline helper, audit-ready export checklist, and accessible public sample UI at /civicgrants. It does not ship live funder feeds, official eligibility decisions, legal advice, live LLM calls, submission portals, award acceptance, or grant system-of-record integrations.
+Current state: v0.3.0 grant support and staff review queue runtime. This repo ships a FastAPI package using Townlight Core 1.3.0.dev3, health/root endpoints, documentation gates, deterministic and database-backed grant opportunity triage, compliance-calendar records, staff-only review queue workflows, review-required CivicRecords/grant-file context packets, adversarial local integration mocks, application outline helper, audit-ready export checklist, and accessible public sample UI at /civicgrants. It does not ship live funder feeds, official eligibility decisions, legal advice, live LLM calls, submission portals, award acceptance, or grant system-of-record integrations.
 
 What Townlight Grants Does
 
@@ -40,7 +40,7 @@ Townlight Core Dependency
 
 Townlight Grants installs against the pinned Townlight Core source:
 
-    python -m pip install "townlight-core @ git+https://github.com/townlight/core.git@2f6ba9be4a95e3772dc47a3682ac780c5283b626"
+    python -m pip install "townlight-core @ git+https://github.com/townlight/core.git@1df4f23a6b5a548049374fe2a11f7573cb9c663a"
 
 API Surface
 
