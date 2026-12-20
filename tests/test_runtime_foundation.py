@@ -19,7 +19,7 @@ def test_pyproject_pins_townlight_core() -> None:
     data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     dependencies = data["project"]["dependencies"]
 
-    assert "townlight-core==1.3.0.dev3" in dependencies
+    assert "townlight-core==1.3.0.dev4" in dependencies
 
 
 def test_root_endpoint_states_runtime_boundary() -> None:
@@ -45,7 +45,7 @@ def test_health_endpoint_reports_versions() -> None:
     assert payload["status"] == "ok"
     assert payload["service"] == "civicgrants"
     assert payload["version"] == "0.3.0"
-    assert payload["civiccore_version"] == "1.3.0.dev3"
+    assert payload["civiccore_version"] == "1.3.0.dev4"
 
 
 def test_release_gate_prefers_native_unix_python_before_windows_launcher() -> None:
