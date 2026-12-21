@@ -1,3 +1,9 @@
+<a id="civicgrants-user-manual"></a>
+
+# Townlight Grants User Manual
+
+Townlight Grants 0.3.0 is packaged with Windows beta 1.13.0.1. Staff can draft an opportunity, assign it to a named staff member, review it against an adopted Budget revision, a signed Contract and a Records request, then record the award, complete its reporting and download a verified closeout archive. The standalone API provides advisory staff working notes and retains its original routes and settings. See the [GitHub release](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1).
+
 ## Windows 1.13.0.1 current release
 
 Townlight for Windows 1.13.0.1 is the current signed public beta. See the [release notes](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1) and [acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md).
@@ -7,12 +13,6 @@ Townlight Windows 1.13.0.1 is a signed Suite package; Data, Budget, and Grants w
 This module is released as part of the Townlight Windows suite. For the current release, see [Townlight Windows 1.13.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1).
 
 Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data.
-
-<a id="civicgrants-user-manual"></a>
-
-# Townlight Grants User Manual
-
-Townlight Grants 0.3.0 is packaged with Windows beta 1.13.0.1. Staff can draft an opportunity, assign it to a named staff member, review it against an adopted Budget revision, a signed Contract and a Records request, then record the award, complete its reporting and download a verified closeout archive. The standalone API provides advisory workpapers and retains its original routes and settings. See the [GitHub release](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1).
 
 ## For Non-Technical Users
 
@@ -48,7 +48,7 @@ Set `CIVICGRANTS_GRANT_DB_URL` to enable local SQLAlchemy-backed grant records. 
 Run:
 
 ```bash
-python -m pip install "townlight-core @ git+https://github.com/townlight/core.git@c1e2bbc9d27ca725f900e447ac6ac61ac5776135"
+python -m pip install "townlight-core @ git+https://github.com/townlight/core.git@v1.3.0.dev4"
 python -m pip install -e ".[dev]"
 python -m pytest -q
 bash scripts/verify-release.sh
@@ -65,4 +65,4 @@ flowchart LR
   CivicGrants --> Export["Audit-ready grant file export"]
 ```
 
-Townlight Grants depends on Townlight Core. Townlight Core does not depend on Townlight Grants. Townlight Grants v0.3.0 uses deterministic sample data plus optional staff-gated persistence, review-required context packets for CivicRecords/grant-file references, staff review queue records, and adversarial local mocks for integration-depth validation.
+Townlight Grants depends on Townlight Core. Townlight Core does not depend on Townlight Grants. Townlight Grants v0.3.0 uses deterministic sample data plus optional staff-gated persistence, review-required context packets for CivicRecords/grant-file references, staff review queue records, and local integration checks that reject spoofed or out-of-scope requests.
