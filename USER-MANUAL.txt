@@ -1,6 +1,6 @@
 Townlight Grants User Manual
 
-Townlight Grants 0.3.0 is packaged with Windows beta 1.13.0.1. Staff can draft an opportunity, assign it to a named staff member, review it against an adopted Budget revision, a signed Contract and a Records request, then record the award, complete its reporting and download a verified closeout archive. The standalone API provides advisory staff working notes and retains its original routes and settings. See the GitHub release.
+Townlight Grants 0.3.0 is packaged with Windows beta 1.13.0.1. Staff can draft an opportunity, assign it to a named staff member, review it against an adopted Budget revision, a signed Contract and a Records request, then record the award, complete its reporting and download a verified closeout archive. The standalone API provides an advisory workpaper (a staff working document that is never published) and retains its original routes and settings. See the GitHub release.
 
 Windows 1.13.0.1 current release
 
@@ -51,10 +51,10 @@ Run:
 Architecture
 
     flowchart LR
-      Staff["Grant staff / finance / administration"] --> CivicGrants["Townlight Grants v0.3.0"]
-      CivicGrants --> CivicCore["Townlight Core 1.3.0.dev4"]
-      CivicGrants -. released context ID .-> CivicRecords["CivicRecords AI"]
-      CivicGrants --> Queue["Staff review queue"]
-      CivicGrants --> Export["Audit-ready grant file export"]
+      Staff["Grant staff / finance / administration"] --> GrantsApp["Townlight Grants v0.3.0"]
+      GrantsApp --> Core["Townlight Core 1.3.0.dev4"]
+      GrantsApp -. released context ID .-> Records["Townlight Records"]
+      GrantsApp --> Queue["Staff review queue"]
+      GrantsApp --> Export["Audit-ready grant file export"]
 
-Townlight Grants depends on Townlight Core. Townlight Core does not depend on Townlight Grants. Townlight Grants v0.3.0 uses deterministic sample data plus optional staff-gated persistence, review-required context packets for CivicRecords/grant-file references, staff review queue records, and local integration checks that reject spoofed or out-of-scope requests.
+Townlight Grants depends on Townlight Core. Townlight Core does not depend on Townlight Grants. Townlight Grants v0.3.0 uses deterministic sample data plus optional staff-gated persistence, review-required context packets for Townlight Records/grant-file references, staff review queue records, and local integration checks that reject spoofed or out-of-scope requests.

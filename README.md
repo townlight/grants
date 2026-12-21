@@ -2,11 +2,11 @@
 
 # Townlight Grants
 
-Townlight Grants 0.3.0 is packaged with Windows beta 1.13.0.1. Staff can draft an opportunity, assign it to a named staff member, review it against an adopted Budget revision, a signed Contract and a Records request, then record the award, complete its reporting and download a verified closeout archive. The standalone API provides advisory staff working notes and retains its original routes and settings. See the [GitHub release](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1).
+Townlight Grants 0.3.0 is packaged with Windows beta 1.13.0.1. Staff can draft an opportunity, assign it to a named staff member, review it against an adopted Budget revision, a signed Contract and a Records request, then record the award, complete its reporting and download a verified closeout archive. The standalone API provides an advisory workpaper (a staff working document that is never published) and retains its original routes and settings. See the [GitHub release](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1).
 
 Townlight Grants is the Townlight module for grant opportunity triage, eligibility-factor matching, application outline support, compliance-calendar scaffolding, staff review queues, review-required Townlight Records grant context packets, local integration checks that reject spoofed or out-of-scope requests, and audit-ready grant files.
 
-Current state: **v0.3.0 grant support and staff review queue runtime**. This repo ships a FastAPI package using `townlight-core==1.3.0.dev4`, health/root endpoints, documentation gates, deterministic and database-backed grant opportunity triage, compliance-calendar records, staff-only review queue workflows, review-required CivicRecords/grant-file context packets, local integration checks that reject spoofed or out-of-scope requests, application outline helper, audit-ready export checklist, and accessible public sample UI at `/civicgrants`. It does **not** ship live funder feeds, official eligibility decisions, legal advice, live LLM calls, submission portals, award acceptance, or grant system-of-record integrations.
+Current state: **v0.3.0 grant support and staff review queue runtime**. This repo ships a FastAPI package using `townlight-core==1.3.0.dev4`, health/root endpoints, documentation gates, deterministic and database-backed grant opportunity triage, compliance-calendar records, staff-only review queue workflows, review-required Townlight Records/grant-file context packets, local integration checks that reject spoofed or out-of-scope requests, application outline helper, audit-ready export checklist, and accessible public sample UI at `/civicgrants`. It does **not** ship live funder feeds, official eligibility decisions, legal advice, live LLM calls, submission portals, award acceptance, or grant system-of-record integrations.
 
 ## Windows 1.13.0.1 current release
 
@@ -66,7 +66,7 @@ python -m pip install "townlight-core @ git+https://github.com/townlight/core.gi
 - `POST /api/v1/civicgrants/applications/outline` returns an application outline and a `staff_review_id` when persistence is configured.
 - `POST /api/v1/civicgrants/compliance/calendar` returns compliance reminders and a `compliance_id` when persistence is configured.
 - `GET /api/v1/civicgrants/compliance/{compliance_id}` retrieves a persisted compliance calendar when `CIVICGRANTS_GRANT_DB_URL` is configured.
-- `POST /api/v1/civicgrants/context/grant-review` returns review-required CivicRecords/grant-file context.
+- `POST /api/v1/civicgrants/context/grant-review` returns review-required Townlight Records/grant-file context.
 - `POST /api/v1/civicgrants/integrations/mock/grant-context` validates local integration payloads that reject spoofed or out-of-scope requests.
 - `POST /api/v1/civicgrants/staff/reviews` creates a staff-only review queue item.
 - `GET /api/v1/civicgrants/staff/reviews` lists staff-only review queue items.
