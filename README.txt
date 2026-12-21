@@ -6,6 +6,8 @@ Townlight Windows 1.13.0.1 is a signed Suite package; Data, Budget, and Grants w
 
   Windows beta 1.13.0.1. See the GitHub release for downloads.
 
+Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data.
+
 Townlight Grants
 
 Townlight Grants 0.3.0 is packaged with Windows beta 1.13.0.1. Staff can draft an opportunity, assign it to a named staff member, review it against an adopted Budget revision, a signed Contract and a Records request, then record the award, complete its reporting and download a verified closeout archive. The standalone API provides advisory workpapers and retains its original routes and settings. See the GitHub release.
