@@ -1,20 +1,20 @@
 Townlight Grants
 
-Townlight Grants 0.3.0 is packaged with Windows beta 1.13.0.1. Staff can draft an opportunity, assign it to a named staff member, review it against an adopted Budget revision, a signed Contract and a Records request, then record the award, complete its reporting and download a verified closeout archive. The standalone API provides an advisory workpaper (a staff working document that is never published) and retains its original routes and settings. See the GitHub release.
+Townlight Grants 0.3.0 is packaged with Windows beta 1.13.0.2. Staff can draft an opportunity, assign it to a named staff member, review it against an adopted Budget revision, a signed Contract and a Records request, then record the award, complete its reporting and download a verified closeout archive. The standalone API provides an advisory workpaper (a staff working document that is never published) and retains its original routes and settings. See the GitHub release.
 
 Townlight Grants is the Townlight module for grant opportunity triage, eligibility-factor matching, application outline support, compliance-calendar scaffolding, staff review queues, review-required Townlight Records grant context packets, local integration checks that reject spoofed or out-of-scope requests, and audit-ready grant files.
 
 Current state: v0.3.0 grant support and staff review queue runtime. This repo ships a FastAPI package using townlight-core==1.3.0.dev4, health/root endpoints, documentation gates, deterministic and database-backed grant opportunity triage, compliance-calendar records, staff-only review queue workflows, review-required Townlight Records/grant-file context packets, local integration checks that reject spoofed or out-of-scope requests, application outline helper, audit-ready export checklist, and accessible public sample UI at /civicgrants. It does not ship live funder feeds, official eligibility decisions, legal advice, live LLM calls, submission portals, award acceptance, or grant system-of-record integrations.
 
-Windows 1.13.0.1 current release
+Windows 1.13.0.2 current release
 
-Townlight for Windows 1.13.0.1 is the current signed public beta. See the release notes and acceptance record.
+Townlight for Windows 1.13.0.2 is the current signed public beta. See the release notes and acceptance record.
 
-Townlight Windows 1.13.0.1 is a signed Suite package; Data, Budget, and Grants were first bundled in Windows 1.9.3.1 and remain in the current signed 1.13.0.1 Windows beta.
+Townlight Windows 1.13.0.2 is a signed Suite package; Data, Budget, and Grants were first bundled in Windows 1.9.3.1 and remain in the current signed 1.13.0.2 Windows beta.
 
-  Windows beta 1.13.0.1. See the GitHub release for downloads.
+  Windows beta 1.13.0.2. See the GitHub release for downloads.
 
-Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data.
+Townlight for Windows 1.13.0.2 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1, 1.12.0.1 and 1.13.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data.
 
 What Townlight Grants Does
 
@@ -35,7 +35,7 @@ What Townlight Grants Does Not Do
 - It does not submit grant applications.
 - It does not accept grant awards.
 - It does not provide legal advice.
-- It does not call live LLMs or live funder feeds in Townlight for Windows 1.13.0.1.
+- It does not call live LLMs or live funder feeds in Townlight for Windows 1.13.0.2.
 - It does not replace a grant management system of record.
 
 Townlight Core Dependency
