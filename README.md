@@ -2,6 +2,8 @@
 
 # Townlight Grants
 
+[A Fork Commons project](https://forkcommons.org/townlight.html#shipping-now).
+
 Townlight Grants 0.3.0 is packaged with Windows beta 1.13.0.3. Staff can draft an opportunity, assign it to a named staff member, review it against an adopted Budget revision, a signed Contract and a Records request, then record the award, complete its reporting and download a verified closeout archive. The standalone API provides an advisory workpaper (a staff working document that is never published) and retains its original routes and settings. See the [GitHub release](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.3).
 
 Townlight Grants is the Townlight module for grant opportunity triage, eligibility-factor matching, application outline support, compliance-calendar scaffolding, staff review queues, review-required Townlight Records grant context packets, local integration checks that reject spoofed or out-of-scope requests, and audit-ready grant files.
