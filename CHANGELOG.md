@@ -1,9 +1,5 @@
 # Changelog
 
-## 0.3.0
-
-License note: versions already released keep the license they shipped with (AGPL-3.0-only); new versions are Apache-2.0 for code and CC BY 4.0 for documents.
-
 ## [Unreleased]
 
 ### Added
@@ -18,6 +14,10 @@ License note: versions already released keep the license they shipped with (AGPL
 
 - `pyproject.toml` pins `townlight-core==1.3.0.dev5` on unreleased `main`; Windows 1.13.0.3 continues to ship Townlight Core 1.3.0.dev4.
 - `README.md`, `README.txt`, `USER-MANUAL.md`, `USER-MANUAL.txt`, `docs/index.html`, and `AGENTS.md` document the Agent-Ready Standard v1.0 surface.
+
+## 0.3.0
+
+License note: versions already released keep the license they shipped with (AGPL-3.0-only); new versions are Apache-2.0 for code and CC BY 4.0 for documents.
 
 - Add persisted staff Grants cases and a verified closeout manifest for the Windows suite candidate.
 - Use the townlight-grants distribution and Townlight Core 1.3.0.dev2.

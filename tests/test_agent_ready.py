@@ -540,6 +540,9 @@ def test_persisted_grant_routes_are_human_only_with_database_configured(
                 "This operation requires a human operator session."
             )
 
+        # Blocked agent POSTs never opened or created the database file.
+        assert not db_path.exists()
+
         repository = GrantRecordsRepository(db_url=db_url)
         try:
             with repository.engine.begin() as connection:

@@ -77,7 +77,7 @@ Staff can turn public-agent access on or off and set a per-minute rate limit thr
 - Behind a reverse proxy, start the app with uvicorn `--proxy-headers --forwarded-allow-ips=<gateway IP>` (never `*`) so per-client rate limits see the real client address.
 - See `docs/AGENT-API.md` for the full route and policy reference, and `install-manifest.json` for the Windows 1.13.0.3 Level 1 manifest.
 
-### Architecture
+### Agent-Ready architecture
 
 ```mermaid
 flowchart LR

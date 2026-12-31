@@ -71,7 +71,7 @@ For IT and Technical Staff
 - Behind a reverse proxy, start the app with uvicorn --proxy-headers --forwarded-allow-ips=<gateway IP> (never *) so per-client rate limits see the real client address.
 - See docs/AGENT-API.md for the full route and policy reference, and install-manifest.json for the Windows 1.13.0.3 Level 1 manifest.
 
-Architecture
+Agent-Ready architecture
 
 Public agent or delegated MCP agent -> Discovery (/robots.txt, /llms.txt, /api/v1/public/openapi.json) -> Public routes (/, /health, /civicgrants, public helper POST routes)
 Public agent or delegated MCP agent -> POST /api/v1/agent/mcp (scoped Bearer token, default off)
