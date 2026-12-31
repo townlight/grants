@@ -4,7 +4,7 @@ import os
 
 from townlight_core import __version__ as CIVICCORE_VERSION
 from townlight_core.auth import staff_key_gate
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
@@ -140,7 +140,8 @@ def public_civicgrants_page() -> str:
 
 
 @app.post("/api/v1/civicgrants/opportunities/triage")
-def opportunity_triage(request: OpportunityTriageRequest) -> dict[str, object]:
+def opportunity_triage(request: OpportunityTriageRequest, http_request: Request) -> dict[str, object]:
+    _require_persisted_staff_key(http_request)
     result = _triage_opportunity(
         opportunity_title=request.opportunity_title,
         funding_area=request.funding_area,
@@ -160,7 +161,8 @@ def eligibility_match(request: EligibilityRequest) -> dict[str, object]:
 
 
 @app.post("/api/v1/civicgrants/applications/outline")
-def application_outline(request: ApplicationOutlineRequest) -> dict[str, object]:
+def application_outline(request: ApplicationOutlineRequest, http_request: Request) -> dict[str, object]:
+    _require_persisted_staff_key(http_request)
     if _grant_database_url() is not None:
         result = draft_application_outline(
             project_name=request.project_name,
@@ -188,7 +190,8 @@ def application_outline(request: ApplicationOutlineRequest) -> dict[str, object]
 
 
 @app.post("/api/v1/civicgrants/compliance/calendar")
-def compliance_calendar(request: ComplianceCalendarRequest) -> dict[str, object]:
+def compliance_calendar(request: ComplianceCalendarRequest, http_request: Request) -> dict[str, object]:
+    _require_persisted_staff_key(http_request)
     if _grant_database_url() is not None:
         stored = _get_grant_repository().create_compliance_calendar(
             award_name=request.award_name,
@@ -206,7 +209,8 @@ def compliance_calendar(request: ComplianceCalendarRequest) -> dict[str, object]
 
 
 @app.get("/api/v1/civicgrants/compliance/{compliance_id}")
-def get_compliance_calendar(compliance_id: str) -> dict[str, object]:
+def get_compliance_calendar(compliance_id: str, http_request: Request) -> dict[str, object]:
+    _require_persisted_staff_key(http_request)
     if _grant_database_url() is None:
         raise HTTPException(
             status_code=503,
@@ -228,7 +232,8 @@ def get_compliance_calendar(compliance_id: str) -> dict[str, object]:
 
 
 @app.post("/api/v1/civicgrants/context/grant-review")
-def grant_review_context(request: GrantContextRequest) -> dict[str, object]:
+def grant_review_context(request: GrantContextRequest, http_request: Request) -> dict[str, object]:
+    _require_persisted_staff_key(http_request)
     triage = _triage_opportunity(
         opportunity_title=request.opportunity_title,
         funding_area="general",
@@ -347,6 +352,16 @@ def staff_review_summary(
 
 def _grant_database_url() -> str | None:
     return os.environ.get("CIVICGRANTS_GRANT_DB_URL")
+
+
+def _require_persisted_staff_key(http_request: Request) -> None:
+    """Require the operator staff key on persisted grant routes when a database is configured."""
+    if _grant_database_url() is None:
+        return
+    _require_staff_key(
+        role=http_request.headers.get("X-CivicGrants-Role"),
+        staff_key=http_request.headers.get("X-CivicGrants-Staff-Key"),
+    )
 
 
 def _get_grant_repository() -> GrantRecordsRepository:

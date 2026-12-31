@@ -4,16 +4,17 @@
 
 ### Added
 
-- ForkCommons Agent-Ready Standard v1.0 rollout for unreleased `main` (Townlight Core 1.3.0.dev5): runtime discovery endpoints (`/robots.txt`, `/llms.txt`, `/api/v1/public/openapi.json`), operator-managed public-agent policy and shared per-client public rate limit, scoped delegated Bearer tokens, `POST /api/v1/agent/mcp` (tool `grants_health`), and a bounded persisted agent audit log.
+- ForkCommons Agent-Ready Standard v1.0 rollout for unreleased `main` (Townlight Core 1.3.0.dev6): runtime discovery endpoints (`/robots.txt`, `/llms.txt`, `/api/v1/public/openapi.json`), operator-managed public-agent policy and shared per-client public rate limit, scoped delegated Bearer tokens, `POST /api/v1/agent/mcp` (tool `grants_health`), and a bounded persisted agent audit log.
 - Level 1 `install-manifest.json` for the signed Windows `townlight-windows-v1.13.0.3` release (ships Townlight Grants 0.3.0 with Townlight Core 1.3.0.dev4).
 - `docs/AGENT-API.md` and `docs/llms.txt` agent discovery guides.
-- Human-only gates block delegated agent Bearer tokens on the persisted grant routes (`POST /api/v1/civicgrants/opportunities/triage`, `POST /api/v1/civicgrants/applications/outline`, `POST /api/v1/civicgrants/compliance/calendar`, `GET /api/v1/civicgrants/compliance/{compliance_id}`, `POST /api/v1/civicgrants/context/grant-review`), the staff review queue routes, Agent Access controls, and API docs (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`). None of the five persisted grant routes check for a login; Agent Access controls and the staff review queue routes require the `X-CivicGrants-Staff-Key` staff key (`CIVICGRANTS_STAFF_API_KEY`) with `X-CivicGrants-Role: staff`.
+- Human-only gates block delegated agent Bearer tokens on the persisted grant routes (`POST /api/v1/civicgrants/opportunities/triage`, `POST /api/v1/civicgrants/applications/outline`, `POST /api/v1/civicgrants/compliance/calendar`, `GET /api/v1/civicgrants/compliance/{compliance_id}`, `POST /api/v1/civicgrants/context/grant-review`), the staff review queue routes, Agent Access controls, and API docs (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`). Added a staff-key check (`X-CivicGrants-Staff-Key` matching `CIVICGRANTS_STAFF_API_KEY` plus `X-CivicGrants-Role: staff`) on all five persisted grant routes when `CIVICGRANTS_GRANT_DB_URL` is configured; stateless calls remain unchanged. Agent Access controls and the staff review queue routes require the same staff key.
 - SHA-pinned `agent-manifest` CI job validating the manifest, Draft 2020-12 schema, and `tests/test_agent_ready.py`.
 
 ### Changed
 
-- `pyproject.toml` pins `townlight-core==1.3.0.dev5` on unreleased `main`; Windows 1.13.0.3 continues to ship Townlight Core 1.3.0.dev4.
+- `pyproject.toml` pins `townlight-core==1.3.0.dev6` on unreleased `main`; Windows 1.13.0.3 continues to ship Townlight Core 1.3.0.dev4.
 - `README.md`, `README.txt`, `USER-MANUAL.md`, `USER-MANUAL.txt`, `docs/index.html`, and `AGENTS.md` document the Agent-Ready Standard v1.0 surface.
+- Updated the public Grants UI version badge to v0.3.0.
 
 ## 0.3.0
 

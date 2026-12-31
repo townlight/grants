@@ -1,4 +1,4 @@
-"""Static public UI shell for Townlight Grants v0.2.0."""
+"""Static public UI shell for Townlight Grants v0.3.0."""
 
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ def render_public_lookup_page() -> str:
   <p class="eyebrow">Townlight / Townlight Grants public sample</p>
   <h1>Keep grant opportunities from becoming spreadsheet archaeology.</h1>
   <p class="lede">Townlight Grants demonstrates grant support: opportunity triage, eligibility factors, application outlines, compliance-calendar scaffolds, staff review queues, Townlight Records context packets, and audit-ready export checklists without making official eligibility or submission decisions.</p>
-  <p><span class="badge">v0.2.0 grant support + staff review queues</span></p>
+  <p><span class="badge">v0.3.0 grant support + staff review queues</span></p>
 </header>
 <main id="main" tabindex="-1">
   <section class="grid" aria-labelledby="lookup-title">

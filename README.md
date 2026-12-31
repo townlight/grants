@@ -8,7 +8,7 @@ Townlight Grants 0.3.0 is packaged with Windows beta 1.13.0.3. Staff can draft a
 
 Townlight Grants is the Townlight module for grant opportunity triage, eligibility-factor matching, application outline support, compliance-calendar scaffolding, staff review queues, review-required Townlight Records grant context packets, local integration checks that reject spoofed or out-of-scope requests, and audit-ready grant files.
 
-Current state: **v0.3.0 grant support and staff review queue runtime**. This repo ships a FastAPI package using `townlight-core==1.3.0.dev5`, health/root endpoints, documentation gates, deterministic and database-backed grant opportunity triage, compliance-calendar records, staff-only review queue workflows, review-required Townlight Records/grant-file context packets, local integration checks that reject spoofed or out-of-scope requests, application outline helper, audit-ready export checklist, and accessible public sample UI at `/civicgrants`. It does **not** ship live funder feeds, official eligibility decisions, legal advice, live LLM calls, submission portals, award acceptance, or grant system-of-record integrations.
+Current state: **v0.3.0 grant support and staff review queue runtime**. This repo ships a FastAPI package using `townlight-core==1.3.0.dev6`, health/root endpoints, documentation gates, deterministic and database-backed grant opportunity triage, compliance-calendar records, staff-only review queue workflows, review-required Townlight Records/grant-file context packets, local integration checks that reject spoofed or out-of-scope requests, application outline helper, audit-ready export checklist, and accessible public sample UI at `/civicgrants`. It does **not** ship live funder feeds, official eligibility decisions, legal advice, live LLM calls, submission portals, award acceptance, or grant system-of-record integrations.
 
 ## Windows 1.13.0.3 current release
 
@@ -54,10 +54,10 @@ Townlight for Windows 1.13.0.3 was tested on the exact signed installer: a fresh
 
 ## Townlight Core Dependency
 
-Townlight Grants installs against `townlight-core==1.3.0.dev5`:
+Townlight Grants installs against `townlight-core==1.3.0.dev6`:
 
 ```bash
-python -m pip install "townlight-core @ git+https://github.com/townlight/core.git@v1.3.0.dev5"
+python -m pip install "townlight-core @ git+https://github.com/townlight/core.git@v1.3.0.dev6"
 ```
 
 ## API Surface
@@ -99,10 +99,10 @@ Staff routes require `X-CivicGrants-Role: staff` and `X-CivicGrants-Staff-Key` m
 Townlight Grants implements the [ForkCommons Agent-Ready Standard v1.0](https://github.com/forkcommons/.github/blob/main/docs/AGENT-READY-STANDARD.md).
 
 - **Signed Windows release `townlight-windows-v1.13.0.3`:** Level 1. `install-manifest.json` describes the signed MSI, checksums, silent install, headless bootstrap, and `/health` probe; the MSI ships Townlight Grants 0.3.0 with Townlight Core 1.3.0.dev4.
-- **Unreleased `main` (Townlight Core 1.3.0.dev5):** Level 3. Adds `/robots.txt`, `/llms.txt`, `/api/v1/public/openapi.json`, operator-managed public-agent policy and per-client rate limit, scoped delegated Bearer tokens, `POST /api/v1/agent/mcp` (tool `grants_health`), and a bounded persisted audit log.
+- **Unreleased `main` (Townlight Core 1.3.0.dev6):** Level 3. Adds `/robots.txt`, `/llms.txt`, `/api/v1/public/openapi.json`, operator-managed public-agent policy and per-client rate limit, scoped delegated Bearer tokens, `POST /api/v1/agent/mcp` (tool `grants_health`), and a bounded persisted audit log.
 - **Public routes:** `GET /health` (exempt), `GET /`, `GET /civicgrants`, and public compute POST routes `POST /api/v1/civicgrants/eligibility/match`, `/integrations/mock/grant-context`, `/export`.
 - **Operator controls (API-only on unreleased `main`; dedicated UI/CLI pending):** `/api/v1/agent/policy`, `/api/v1/agent/tokens`, `DELETE /api/v1/agent/tokens/{id}`, `/api/v1/agent/audit`, secured by the staff-key contract (`X-CivicGrants-Staff-Key` matching `CIVICGRANTS_STAFF_API_KEY` plus `X-CivicGrants-Role: staff`).
-- **Human-only gates:** delegated agent Bearer tokens are blocked on the persisted grant routes (`POST /api/v1/civicgrants/opportunities/triage`, `POST /api/v1/civicgrants/applications/outline`, `POST /api/v1/civicgrants/compliance/calendar`, `GET /api/v1/civicgrants/compliance/{compliance_id}`, `POST /api/v1/civicgrants/context/grant-review`), the staff review queue routes (`POST /api/v1/civicgrants/staff/reviews`, `GET /api/v1/civicgrants/staff/reviews`, `PATCH /api/v1/civicgrants/staff/reviews/{review_id}`, `GET /api/v1/civicgrants/staff/reviews/summary`), Agent Access controls, and API docs (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`). The persisted grant routes read, seed, or persist records when `CIVICGRANTS_GRANT_DB_URL` is configured; none of the five persisted grant routes check for a login.
+- **Human-only gates:** delegated agent Bearer tokens are blocked on the persisted grant routes (`POST /api/v1/civicgrants/opportunities/triage`, `POST /api/v1/civicgrants/applications/outline`, `POST /api/v1/civicgrants/compliance/calendar`, `GET /api/v1/civicgrants/compliance/{compliance_id}`, `POST /api/v1/civicgrants/context/grant-review`), the staff review queue routes (`POST /api/v1/civicgrants/staff/reviews`, `GET /api/v1/civicgrants/staff/reviews`, `PATCH /api/v1/civicgrants/staff/reviews/{review_id}`, `GET /api/v1/civicgrants/staff/reviews/summary`), Agent Access controls, and API docs (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`). The persisted grant routes read, seed, or persist records when `CIVICGRANTS_GRANT_DB_URL` is configured; when it is configured, all five persisted grant routes require the `X-CivicGrants-Staff-Key` staff key matching `CIVICGRANTS_STAFF_API_KEY` plus `X-CivicGrants-Role: staff`.
 - Turning public agent access off returns `403 public_agents_disabled` on the shared public routes (`/`, `/civicgrants`, and the public compute POST routes) and discovery (`/llms.txt`, `/api/v1/public/openapi.json`) for human visitors until it is turned back on; `/health`, `/robots.txt`, and the persisted grant routes keep working.
 - See [docs/AGENT-API.md](docs/AGENT-API.md), [docs/llms.txt](docs/llms.txt), and [install-manifest.json](install-manifest.json).
 
