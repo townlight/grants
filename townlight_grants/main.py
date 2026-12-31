@@ -9,6 +9,7 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
 from townlight_grants import __version__
+from townlight_grants.agent_ready import mount_grants_agent_ready
 from townlight_grants.application_draft import draft_application_outline
 from townlight_grants.audit_file import build_audit_file_export
 from townlight_grants.compliance_calendar import build_compliance_calendar
@@ -431,3 +432,6 @@ def _staff_review_summary_payload(summary: StaffReviewSummary) -> dict[str, obje
         "generated_at": summary.generated_at.isoformat(),
         "visibility": summary.visibility,
     }
+
+
+mount_grants_agent_ready(app)
