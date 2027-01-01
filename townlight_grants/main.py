@@ -351,7 +351,8 @@ def staff_review_summary(
 
 
 def _grant_database_url() -> str | None:
-    return os.environ.get("CIVICGRANTS_GRANT_DB_URL")
+    raw = os.environ.get("CIVICGRANTS_GRANT_DB_URL")
+    return raw.strip() or None if raw is not None else None
 
 
 def _require_persisted_staff_key(http_request: Request) -> None:
