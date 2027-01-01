@@ -24,7 +24,7 @@ Current state: 0.3.0 grant support and staff review queue runtime. Townlight Gra
 
 ## For IT and Technical Staff
 
-Townlight Grants is a FastAPI Python package pinned to `townlight-core==1.3.0.dev6`. The current runtime exposes:
+Townlight Grants is a FastAPI Python package pinned to `townlight-core==1.3.0.dev7`. The current runtime exposes:
 
 - `GET /`
 - `GET /health`
@@ -50,7 +50,7 @@ Set `CIVICGRANTS_GRANT_DB_URL` to enable local SQLAlchemy-backed grant records. 
 Run:
 
 ```bash
-python -m pip install "townlight-core @ git+https://github.com/townlight/core.git@v1.3.0.dev6"
+python -m pip install "townlight-core @ git+https://github.com/townlight/core.git@v1.3.0.dev7"
 python -m pip install -e ".[dev]"
 python -m pytest -q
 bash scripts/verify-release.sh
@@ -96,7 +96,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   Staff["Grant staff / finance / administration"] --> GrantsApp["Townlight Grants v0.3.0"]
-  GrantsApp --> Core["Townlight Core 1.3.0.dev6"]
+  GrantsApp --> Core["Townlight Core 1.3.0.dev7"]
   GrantsApp -. released context ID .-> Records["Townlight Records"]
   GrantsApp --> Queue["Staff review queue"]
   GrantsApp --> Export["Audit-ready grant file export"]
