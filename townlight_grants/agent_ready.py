@@ -84,7 +84,8 @@ _LLMS_STATUS_SECTION = (
     "`POST /api/v1/civicgrants/compliance/calendar`, "
     "`GET /api/v1/civicgrants/compliance/{compliance_id}`, "
     "`POST /api/v1/civicgrants/context/grant-review`, and the staff review queue routes) keep "
-    "working.\n"
+    "working; when `CIVICGRANTS_GRANT_DB_URL` is configured, those five persisted grant routes "
+    "require the operator staff key.\n"
     "- Public rate limiting uses one shared per-client bucket across discovery (`/llms.txt`, "
     "`/api/v1/public/openapi.json`) and the public routes (`/`, `/civicgrants`, and the public "
     "grants helper POST routes).\n"
@@ -222,7 +223,7 @@ def _make_llms_wrapper(original: Any) -> Any:
         text = text.replace(
             "- Policy changes and token administration require an authenticated human operator session and are blocked for agent Bearer tokens.",
             "- Policy changes and token administration require an authenticated human operator session and are blocked for agent Bearer tokens.\n"
-            "- Persisted grant routes (`POST /api/v1/civicgrants/opportunities/triage`, `POST /api/v1/civicgrants/applications/outline`, `POST /api/v1/civicgrants/compliance/calendar`, `GET /api/v1/civicgrants/compliance/{compliance_id}`, `POST /api/v1/civicgrants/context/grant-review`): agent tokens are blocked on all five. None of the five routes check for a login.\n"
+            "- Persisted grant routes (`POST /api/v1/civicgrants/opportunities/triage`, `POST /api/v1/civicgrants/applications/outline`, `POST /api/v1/civicgrants/compliance/calendar`, `GET /api/v1/civicgrants/compliance/{compliance_id}`, `POST /api/v1/civicgrants/context/grant-review`): agent tokens are blocked on all five. When `CIVICGRANTS_GRANT_DB_URL` is configured, all five persisted grant routes require the operator staff key (`X-CivicGrants-Staff-Key` matching `CIVICGRANTS_STAFF_API_KEY` plus `X-CivicGrants-Role: staff`).\n"
             "- Staff review queue routes (`POST /api/v1/civicgrants/staff/reviews`, `GET /api/v1/civicgrants/staff/reviews`, `PATCH /api/v1/civicgrants/staff/reviews/{review_id}`, `GET /api/v1/civicgrants/staff/reviews/summary`): agent tokens are blocked on all four; they require the `X-CivicGrants-Staff-Key` staff key (`CIVICGRANTS_STAFF_API_KEY`) with `X-CivicGrants-Role: staff`.\n"
             "- API docs (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`) are blocked for agent Bearer tokens.",
         )

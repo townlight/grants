@@ -11,6 +11,8 @@ from townlight_grants.persistence import GrantRecordsRepository
 
 client = TestClient(app)
 
+STAFF_HEADERS = {"X-CivicGrants-Role": "staff", "X-CivicGrants-Staff-Key": "test-staff-key"}
+
 
 def test_repository_persists_seeded_triage_and_compliance_calendar(tmp_path: Path) -> None:
     db_path = tmp_path / "civicgrants.db"
@@ -43,10 +45,12 @@ def test_repository_persists_seeded_triage_and_compliance_calendar(tmp_path: Pat
 def test_grant_persistence_api_round_trip(monkeypatch, tmp_path: Path) -> None:
     db_path = tmp_path / "civicgrants-api.db"
     monkeypatch.setenv("CIVICGRANTS_GRANT_DB_URL", f"sqlite+pysqlite:///{db_path.as_posix()}")
+    monkeypatch.setenv("CIVICGRANTS_STAFF_API_KEY", "test-staff-key")
     _dispose_grant_repository()
 
     triage = client.post(
         "/api/v1/civicgrants/opportunities/triage",
+        headers=STAFF_HEADERS,
         json={
             "opportunity_title": "Water infrastructure grant",
             "funding_area": "stormwater",
@@ -55,13 +59,15 @@ def test_grant_persistence_api_round_trip(monkeypatch, tmp_path: Path) -> None:
     )
     created = client.post(
         "/api/v1/civicgrants/compliance/calendar",
+        headers=STAFF_HEADERS,
         json={"award_name": "Water infrastructure grant", "reporting_frequency": "monthly"},
     )
     compliance_id = created.json()["compliance_id"]
-    fetched = client.get(f"/api/v1/civicgrants/compliance/{compliance_id}")
+    fetched = client.get(f"/api/v1/civicgrants/compliance/{compliance_id}", headers=STAFF_HEADERS)
 
     _dispose_grant_repository()
     monkeypatch.delenv("CIVICGRANTS_GRANT_DB_URL")
+    monkeypatch.delenv("CIVICGRANTS_STAFF_API_KEY")
 
     assert triage.status_code == 200
     assert triage.json()["recommended_owner"] == "Public Works"
@@ -82,6 +88,7 @@ def test_application_outline_with_persistence_creates_staff_review_queue(monkeyp
     headers = {"X-CivicGrants-Role": "staff", "X-CivicGrants-Staff-Key": "test-staff-key"}
     created = client.post(
         "/api/v1/civicgrants/applications/outline",
+        headers=headers,
         json={
             "grant_id": "grant-2026-001",
             "project_name": "North basin stormwater retrofit",
@@ -190,12 +197,14 @@ def test_get_compliance_calendar_without_persistence_returns_actionable_503(monk
 def test_get_compliance_calendar_missing_id_returns_actionable_404(monkeypatch, tmp_path: Path) -> None:
     db_path = tmp_path / "civicgrants-missing.db"
     monkeypatch.setenv("CIVICGRANTS_GRANT_DB_URL", f"sqlite+pysqlite:///{db_path.as_posix()}")
+    monkeypatch.setenv("CIVICGRANTS_STAFF_API_KEY", "test-staff-key")
     _dispose_grant_repository()
 
-    response = client.get("/api/v1/civicgrants/compliance/missing")
+    response = client.get("/api/v1/civicgrants/compliance/missing", headers=STAFF_HEADERS)
 
     _dispose_grant_repository()
     monkeypatch.delenv("CIVICGRANTS_GRANT_DB_URL")
+    monkeypatch.delenv("CIVICGRANTS_STAFF_API_KEY")
 
     assert response.status_code == 404
     detail = response.json()["detail"]
